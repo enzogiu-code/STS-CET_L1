@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CET Dashboard | Relatori</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;       /* Blu Moderno */
+            --primary-dark: #1e40af;
+            --secondary: #64748b;     /* Grigio Ardesia */
+            --bg-app: #f1f5f9;        /* Sfondo App Chiaro */
+            --surface: #ffffff;       /* Bianco Card */
+            --danger: #ef4444;        /* Rosso Alert */
+            --warning: #f59e0b;       /* Giallo Warning */
+            --success: #10b981;       /* Verde Successo */
+            --text-main: #1e293b;     /* Testo Scuro */
+            --text-muted: #64748b;    /* Testo Secondario */
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .app-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .badge {
+            background-color: #dbeafe;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 15px 0 10px 0;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* CARD PRINCIPALE CALCOLATORE */
+        .calculator-card {
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .input-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        input[type="date"] {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.2s;
+        }
+        input[type="date"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-1px); }
+        
+        .btn-outline {
+            background-color: white;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover { background-color: #f8fafc; border-color: #cbd5e1; }
+
+        /* GRIGLIA RISULTATI (CARDS) */
+        .results-grid {
+            display: none; /* Nascosto all'inizio */
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--secondary);
+        }
+
+        .result-card.card-danger::before { background: var(--danger); }
+        .result-card.card-primary::before { background: var(--primary); }
+
+        .res-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .res-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+        
+        .res-card.card-danger .res-value { color: var(--danger); }
+
+        /* SEZIONE VADEMECUM (LAYOUT A DUE COLONNE) */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .info-panel {
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            padding: 30px;
+            height: fit-content;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* TIMELINE STYLES */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 25px;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -6px; top: 6px;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--bg-app);
+            border: 2px solid var(--primary);
+        }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-date {
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .timeline-item.urgent::after { border-color: var(--danger); }
+        .timeline-item.urgent .timeline-date { color: var(--danger); }
+        
+        .alert-box {
+            margin-top: 8px;
+            background: #fef2f2;
+            border-left: 3px solid var(--danger);
+            color: #991b1b;
+            padding: 10px;
+            font-size: 0.9rem;
+            border-radius: 4px;
+        }
+
+        /* CARD ISTRUZIONI */
+        .instruction-item {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .instruction-item strong { color: var(--text-main); display: block; margin-bottom: 4px; }
+        
+        .ctis-banner {
+            background: linear-gradient(to right, #fff1f2, #fff);
+            border: 1px solid #fecdd3;
+            color: #881337;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .ctis-icon { font-size: 24px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* STAMPA */
+        @media print {
+            body { background: white; padding: 0; font-family: 'Segoe UI', sans-serif; }
+            .no-print, button, input { display: none !important; }
+            .app-container { max-width: 100%; box-shadow: none; }
+            .calculator-card, .info-panel { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+            .results-grid { display: grid !important; grid-template-columns: 1fr 1fr 1fr 1fr; margin-top: 0; }
+            .result-card { background: white !important; border: 1px solid #ccc; }
+            h1 { font-size: 18pt; }
+            .input-area { border: none; padding: 0; margin: 0; }
+            #printHeader { display: block !important; margin-bottom: 20px; font-weight: bold; font-size: 14pt; }
+            .content-grid { display: block; }
+            .info-panel { margin-bottom: 20px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <div class="header-section">
+            <span class="badge">Strumenti Operativi v2.1</span>
+            <h1>CET Lombardia 1</h1>
+            <div class="subtitle">Dashboard Scadenze & Vademecum Relatori</div>
+        </div>
+
+        <div class="calculator-card">
+            
+            <div class="input-area no-print">
+                <input type="date" id="sedutaDate" placeholder="Seleziona Data Seduta">
+                <button class="btn btn-primary" onclick="calcola()">
+                    <span>⚡ Calcola Roadmap</span>
+                </button>
+                <button class="btn btn-outline" onclick="window.print()">
+                    <span>🖨️ Stampa PDF</span>
+                </button>
+            </div>
+
+            <div id="printHeader" style="display:none;">Tabella di Marcia Ufficiale per la Seduta del: <span id="targetDate"></span></div>
+
+            <div id="results" class="results-grid">
+                <div class="result-card card-primary">
+                    <span class="res-label">1. Start (Assegnazione)</span>
+                    <span class="res-value" id="dateStart">--</span>
+                </div>
+                <div class="result-card">
+                    <span class="res-label">2. Fine Queries (+5gg)</span>
+                    <span class="res-value" id="dateQuery">--</span>
+                </div>
+                <div class="result-card">
+                    <span class="res-label">3. Convocazione (T-8)</span>
+                    <span class="res-value" id="dateConv">--</span>
+                </div>
+                <div class="result-card card-danger">
+                    <span class="res-label">4. CUT-OFF (Venerdì)</span>
+                    <span class="res-value" id="dateCutoff">--</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            
+            <div class="info-panel">
+                <h2>⏱️ Il Tuo Calendario (Regola 15-5-10)</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-date">T-15: Assegnazione</span>
+                        Ricevi notifica mail. Il workflow si attiva.
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">Giorni 1-5: Fase Queries</span>
+                        Finestra unica per chiedere integrazioni al Promotore.
+                        <div style="font-size:0.85em; color:#64748b; margin-top:4px;">Dopo il 5° giorno non sono ammesse richieste.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">T-8: Convocazione</span>
+                        Ricevi OdG provvisorio. Discussione subordinata alla consegna.
+                    </div>
+                    <div class="timeline-item urgent">
+                        <span class="timeline-date">T-5: CUT-OFF (Venerdì h 14:00)</span>
+                        Termine tassativo upload relazione.
+                        <div class="alert-box">
+                            Se manchi questa scadenza, lo studio slitta al mese successivo e l'inadempienza viene tracciata.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <h2>💻 Istruzioni Rapide</h2>
+                
+                <div class="instruction-item">
+                    <strong>🚫 Triangolazione Obbligatoria</strong>
+                    Vietato contattare il Promotore via mail. Usa sempre il gestionale.
+                </div>
+
+                <div class="instruction-item">
+                    <strong>📍 Dubbi & Domande</strong>
+                    Scrivi nel folder <em>"Annotazioni Componenti CET"</em>. La STS filtrerà la richiesta.
+                </div>
+
+                <div class="instruction-item">
+                    <strong>📂 Upload Relazione</strong>
+                    Usa solo: <em>"Relazioni Componenti/Segreterie CET"</em>.
+                </div>
+
+                <div class="instruction-item">
+                    <strong>🏷️ Classificazione</strong>
+                    PA (Approvazione)<br>PD (Discussione)
+                </div>
+            </div>
+
+        </div>
+
+        <div class="ctis-banner">
+            <div class="ctis-icon">⚠️</div>
+            <div>
+                <strong>PRIORITÀ NORMATIVA (STUDI CTIS - EUROPA)</strong><br>
+                In presenza di scadenze europee (RFI AIFA) segnalate dalla Segreteria, le tempistiche di questo vademecum decadono. La priorità assoluta è rispondere entro la data indicata dalla STS.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function calcola() {
+            const input = document.getElementById('sedutaDate').value;
+            if (!input) return alert("Inserisci una data valida!");
+
+            const seduta = new Date(input);
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+
+            // Calcoli
+            const start = new Date(seduta); start.setDate(seduta.getDate() - 15);
+            const query = new Date(start); query.setDate(start.getDate() + 5);
+            const conv = new Date(seduta); conv.setDate(seduta.getDate() - 8);
+            
+            // Logica Venerdì
+            const cutoff = new Date(seduta);
+            let d = cutoff.getDay();
+            let back = 0;
+            if (d === 3) back = 5;      
+            else if (d === 4) back = 6; 
+            else if (d === 5) back = 7; 
+            else { while (cutoff.getDay() !== 5) { cutoff.setDate(cutoff.getDate() - 1); } back = 0; }
+            if (back > 0) cutoff.setDate(cutoff.getDate() - back);
+
+            // Render HTML
+            document.getElementById('dateStart').innerText = start.toLocaleDateString('it-IT', options);
+            document.getElementById('dateQuery').innerText = query.toLocaleDateString('it-IT', options);
+            document.getElementById('dateConv').innerText = conv.toLocaleDateString('it-IT', options);
+            document.getElementById('dateCutoff').innerText = cutoff.toLocaleDateString('it-IT', options);
+            
+            document.getElementById('targetDate').innerText = seduta.toLocaleDateString('it-IT', options);
+
+            // Mostra Risultati
+            document.getElementById('results').style.display = 'grid';
+            document.getElementById('printHeader').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
