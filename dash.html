@@ -3,425 +3,509 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CET Dashboard | Relatori</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Comitato Etico Territoriale - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #2563eb;       /* Blu Moderno */
-            --primary-dark: #1e40af;
-            --secondary: #64748b;     /* Grigio Ardesia */
-            --bg-app: #f1f5f9;        /* Sfondo App Chiaro */
-            --surface: #ffffff;       /* Bianco Card */
-            --danger: #ef4444;        /* Rosso Alert */
-            --warning: #f59e0b;       /* Giallo Warning */
-            --success: #10b981;       /* Verde Successo */
-            --text-main: #1e293b;     /* Testo Scuro */
-            --text-muted: #64748b;    /* Testo Secondario */
-            --border: #e2e8f0;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --header-bg: #002B55; /* Blu scuro Header */
+            --primary-blue: #0D6EFD; /* Blu Bootstrap-style */
+            --alert-red: #DC3545;    /* Rosso Alert */
+            --bg-gray: #F4F6F8;      /* Sfondo pagina */
+            --white: #ffffff;
+            --text-dark: #212529;
+            --text-muted: #6C757D;
+            --border-color: #DEE2E6;
+            --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--bg-app);
-            color: var(--text-main);
+            background-color: var(--bg-gray);
             margin: 0;
-            padding: 40px 20px;
-            line-height: 1.6;
-        }
-
-        .app-container {
-            max-width: 1100px;
-            margin: 0 auto;
+            padding: 0;
+            color: var(--text-dark);
+            line-height: 1.5;
         }
 
         /* HEADER */
-        .header-section {
-            text-align: center;
-            margin-bottom: 40px;
+        .header {
+            background-color: var(--header-bg);
+            color: var(--white);
+            padding: 1rem 0;
+            border-bottom: 4px solid #004080;
         }
-        .badge {
-            background-color: #dbeafe;
-            color: var(--primary);
-            padding: 4px 12px;
-            border-radius: 99px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 15px;
         }
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin: 15px 0 10px 0;
-            letter-spacing: -0.02em;
-            color: #0f172a;
-        }
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-        }
-
-        /* CARD PRINCIPALE CALCOLATORE */
-        .calculator-card {
-            background: var(--surface);
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            padding: 30px;
-            margin-bottom: 30px;
-            border: 1px solid var(--border);
-        }
-
-        .input-area {
+        .header-inner {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-section {
+            display: flex;
             align-items: center;
             gap: 15px;
-            padding-bottom: 30px;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 30px;
+        }
+        .cet-logo {
+            background: var(--white);
+            color: var(--header-bg);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .title-group h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .title-group span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+        .version-text {
+            text-align: right;
+            font-size: 0.75rem;
+            opacity: 0.7;
+            line-height: 1.4;
         }
 
-        input[type="date"] {
-            padding: 12px 20px;
-            border-radius: 8px;
-            border: 2px solid var(--border);
-            font-family: inherit;
-            font-size: 1rem;
-            color: var(--text-main);
-            outline: none;
-            transition: all 0.2s;
+        /* INPUT CARD */
+        .main-card {
+            background: var(--white);
+            border-radius: 0.375rem;
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid var(--border-color);
         }
-        input[type="date"]:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        .input-row {
+            display: flex;
+            align-items: flex-end; /* Allinea bottone e input in basso */
+            gap: 20px;
         }
-
-        .btn {
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
+        .form-group {
+            flex: 1;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
             font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 0.75rem 1rem; /* Padding generoso come foto */
             font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.5;
+            color: #212529;
+            background-color: #fff;
+            background-clip: padding-box;
+            border: 1px solid #ced4da;
+            border-radius: 0.375rem;
+            transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+            box-sizing: border-box; /* Importante per input width 100% */
+        }
+        .form-text {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .btn-print {
+            background-color: #002B55; /* Blu scuro bottone */
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 0.375rem;
             cursor: pointer;
-            transition: all 0.2s;
             display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap; /* Evita a capo */
+            height: 50px; /* Altezza fissa per allineamento */
+        }
+        .btn-print:hover { background-color: #001f3f; }
+
+        /* RESULTS CARDS */
+        .results-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+            display: none; /* Nascosto finché non calcola */
+        }
+        .res-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary-blue);
+            border-radius: 0.375rem;
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+        .res-card.red-top { border-top-color: var(--alert-red); }
+        
+        .res-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .res-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+        }
+        .res-card.red-top .res-badge { color: var(--alert-red); }
+        
+        .res-icon {
+            width: 20px; height: 20px; fill: #ADB5BD; /* Grigio chiaro icona */
+        }
+
+        .res-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: var(--text-dark);
+        }
+        .res-date {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            display: block;
+        }
+        .res-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+        .text-red { color: var(--alert-red); }
+
+        /* INFO SECTION */
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .info-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 0.375rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #495057;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
             align-items: center;
             gap: 8px;
         }
         
-        .btn-primary {
-            background-color: var(--primary);
-            color: white;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-        }
-        .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-1px); }
+        ul { padding-left: 1.2rem; margin: 0; }
+        li { margin-bottom: 0.8rem; font-size: 0.9rem; color: var(--text-dark); }
+        li strong { color: #000; }
         
-        .btn-outline {
-            background-color: white;
-            color: var(--text-main);
-            border: 1px solid var(--border);
+        .warning-text {
+            color: #D97706; /* Giallo scuro per warning */
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: block;
+            margin-top: 2px;
         }
-        .btn-outline:hover { background-color: #f8fafc; border-color: #cbd5e1; }
-
-        /* GRIGLIA RISULTATI (CARDS) */
-        .results-grid {
-            display: none; /* Nascosto all'inizio */
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            animation: fadeIn 0.5s ease;
+        .danger-text {
+            color: var(--alert-red);
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: block;
+            margin-top: 2px;
         }
 
-        .result-card {
-            background: #f8fafc;
-            border-radius: 12px;
-            padding: 20px;
-            border: 1px solid var(--border);
-            text-align: left;
-            position: relative;
+        .clean-list { list-style: none; padding: 0; }
+        .clean-list li { margin-bottom: 10px; border-bottom: 1px solid #f8f9fa; padding-bottom: 5px;}
+        .clean-list li:last-child { border: none; }
+
+        /* FOOTER BOXES */
+        .footer-note {
+            background: #F8F9FA;
+            border: 1px solid var(--border-color);
+            border-radius: 0.375rem;
+            padding: 1rem;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        .ctis-note {
+            background: #FFF5F5; /* Rosa chiarissimo */
+            border: 1px solid #F5C6CB; /* Bordo rosso chiaro */
+            border-radius: 0.375rem;
+            padding: 0;
+            margin-top: 20px;
+            margin-bottom: 40px;
             overflow: hidden;
         }
-
-        .result-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 4px; height: 100%;
-            background: var(--secondary);
-        }
-
-        .result-card.card-danger::before { background: var(--danger); }
-        .result-card.card-primary::before { background: var(--primary); }
-
-        .res-label {
-            display: block;
-            font-size: 0.75rem;
+        .ctis-header {
+            background: #F8D7DA;
+            color: #721C24;
+            padding: 10px 15px;
+            font-weight: 700;
+            font-size: 0.85rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-        
-        .res-value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-main);
-            letter-spacing: -0.02em;
-        }
-        
-        .res-card.card-danger .res-value { color: var(--danger); }
-
-        /* SEZIONE VADEMECUM (LAYOUT A DUE COLONNE) */
-        .content-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 30px;
-        }
-
-        .info-panel {
-            background: var(--surface);
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-            padding: 30px;
-            height: fit-content;
-        }
-
-        h2 {
-            font-size: 1.25rem;
-            color: var(--text-main);
-            margin-top: 0;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        /* TIMELINE STYLES */
-        .timeline {
-            position: relative;
-            padding-left: 20px;
-        }
-        .timeline-item {
-            position: relative;
-            padding-left: 25px;
-            margin-bottom: 25px;
-        }
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            left: -6px; top: 6px;
-            width: 12px; height: 12px;
-            border-radius: 50%;
-            background: var(--bg-app);
-            border: 2px solid var(--primary);
-        }
-        .timeline-item:last-child { margin-bottom: 0; }
-        .timeline-date {
-            font-weight: 700;
-            color: var(--primary);
-            display: block;
-            margin-bottom: 4px;
-        }
-        .timeline-item.urgent::after { border-color: var(--danger); }
-        .timeline-item.urgent .timeline-date { color: var(--danger); }
-        
-        .alert-box {
-            margin-top: 8px;
-            background: #fef2f2;
-            border-left: 3px solid var(--danger);
-            color: #991b1b;
-            padding: 10px;
-            font-size: 0.9rem;
-            border-radius: 4px;
-        }
-
-        /* CARD ISTRUZIONI */
-        .instruction-item {
-            background: #f1f5f9;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-        .instruction-item strong { color: var(--text-main); display: block; margin-bottom: 4px; }
-        
-        .ctis-banner {
-            background: linear-gradient(to right, #fff1f2, #fff);
-            border: 1px solid #fecdd3;
-            color: #881337;
-            padding: 20px;
-            border-radius: 12px;
-            margin-top: 30px;
             display: flex;
-            align-items: flex-start;
-            gap: 15px;
+            align-items: center;
+            gap: 8px;
         }
-        .ctis-icon { font-size: 24px; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .ctis-body {
+            padding: 15px;
+            color: #721C24;
+            font-size: 0.9rem;
         }
 
-        /* STAMPA */
+        /* Responsive */
+        @media (max-width: 768px) {
+            .results-row, .info-row { grid-template-columns: 1fr; }
+            .input-row { flex-direction: column; align-items: stretch; }
+            .btn-print { width: 100%; justify-content: center; }
+        }
+
+        /* PRINT */
         @media print {
-            body { background: white; padding: 0; font-family: 'Segoe UI', sans-serif; }
-            .no-print, button, input { display: none !important; }
-            .app-container { max-width: 100%; box-shadow: none; }
-            .calculator-card, .info-panel { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
-            .results-grid { display: grid !important; grid-template-columns: 1fr 1fr 1fr 1fr; margin-top: 0; }
-            .result-card { background: white !important; border: 1px solid #ccc; }
-            h1 { font-size: 18pt; }
-            .input-area { border: none; padding: 0; margin: 0; }
-            #printHeader { display: block !important; margin-bottom: 20px; font-weight: bold; font-size: 14pt; }
-            .content-grid { display: block; }
-            .info-panel { margin-bottom: 20px; }
+            body { background: white; -webkit-print-color-adjust: exact; }
+            .header, .btn-print, .form-text { display: none !important; }
+            .container { max-width: 100%; padding: 0; }
+            .main-card { border: none; shadow: none; margin-top: 0; padding: 0; }
+            .results-row { display: grid !important; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+            .res-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ccc; }
+            .info-row { display: grid; grid-template-columns: 1fr 1fr; }
+            .input-row { display: none; }
+            
+            /* Print Header custom */
+            #printHeader { display: block !important; margin-bottom: 20px; border-bottom: 2px solid #002B55; padding-bottom: 10px; }
+            #printHeader h1 { font-size: 24px; margin: 0; color: #002B55; }
         }
-
     </style>
 </head>
 <body>
 
-    <div class="app-container">
-
-        <div class="header-section">
-            <span class="badge">Strumenti Operativi v2.1</span>
-            <h1>CET Lombardia 1</h1>
-            <div class="subtitle">Dashboard Scadenze & Vademecum Relatori</div>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo-section">
+                <div class="cet-logo">CET</div>
+                <div class="title-group">
+                    <h1>Comitato Etico Territoriale</h1>
+                    <span>Lombardia 1 — Dashboard Operativa</span>
+                </div>
+            </div>
+            <div class="version-text">
+                Sistema di Calcolo Scadenze<br>
+                Ver. 2.1 Stand-alone
+            </div>
         </div>
+    </header>
 
-        <div class="calculator-card">
-            
-            <div class="input-area no-print">
-                <input type="date" id="sedutaDate" placeholder="Seleziona Data Seduta">
-                <button class="btn btn-primary" onclick="calcola()">
-                    <span>⚡ Calcola Roadmap</span>
+    <div id="printHeader" class="container" style="display: none; margin-top: 20px;">
+        <h1>Tabella di Marcia Operativa</h1>
+        <p>Seduta del: <span id="printDate">--/--/----</span></p>
+    </div>
+
+    <div class="container">
+        
+        <div class="main-card">
+            <div class="input-row">
+                <div class="form-group">
+                    <label class="form-label">Seleziona Data Seduta</label>
+                    <input type="date" id="sedutaDate" class="form-control">
+                    <div class="form-text">Inserisci la data in cui il comitato si riunisce per generare la timeline.</div>
+                </div>
+                <button class="btn-print" onclick="window.print()">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zM8 5h8v3H8V5zm8 12v2H8v-2h8zm2-2v-2H6v2H4v-4c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v4h-2z"/></svg>
+                    Stampa / Salva PDF
                 </button>
-                <button class="btn btn-outline" onclick="window.print()">
-                    <span>🖨️ Stampa PDF</span>
-                </button>
-            </div>
-
-            <div id="printHeader" style="display:none;">Tabella di Marcia Ufficiale per la Seduta del: <span id="targetDate"></span></div>
-
-            <div id="results" class="results-grid">
-                <div class="result-card card-primary">
-                    <span class="res-label">1. Start (Assegnazione)</span>
-                    <span class="res-value" id="dateStart">--</span>
-                </div>
-                <div class="result-card">
-                    <span class="res-label">2. Fine Queries (+5gg)</span>
-                    <span class="res-value" id="dateQuery">--</span>
-                </div>
-                <div class="result-card">
-                    <span class="res-label">3. Convocazione (T-8)</span>
-                    <span class="res-value" id="dateConv">--</span>
-                </div>
-                <div class="result-card card-danger">
-                    <span class="res-label">4. CUT-OFF (Venerdì)</span>
-                    <span class="res-value" id="dateCutoff">--</span>
-                </div>
             </div>
         </div>
 
-        <div class="content-grid">
+        <div class="results-row" id="results">
+            <div class="res-card">
+                <div class="res-header">
+                    <span class="res-badge">T-15</span>
+                    <svg class="res-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <div class="res-title">Start / Assegnazione</div>
+                <span class="res-date" id="dStart">--</span>
+                <div class="res-desc">Ricevi la notifica mail automatica. Il workflow è attivo.</div>
+            </div>
+
+            <div class="res-card">
+                <div class="res-header">
+                    <span class="res-badge">GIORNI 1-5</span>
+                    <svg class="res-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                </div>
+                <div class="res-title">Fine Queries</div>
+                <span class="res-date" id="dQuery">--</span>
+                <div class="res-desc">Ultimo giorno per chiedere integrazioni al Promotore (pre-seduta).</div>
+            </div>
+
+            <div class="res-card">
+                <div class="res-header">
+                    <span class="res-badge">T-8</span>
+                    <svg class="res-icon" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                </div>
+                <div class="res-title">Convocazione</div>
+                <span class="res-date" id="dConv">--</span>
+                <div class="res-desc">Ricevi OdG provvisorio. Studio in elenco, in attesa di relazione.</div>
+            </div>
+
+            <div class="res-card red-top">
+                <div class="res-header">
+                    <span class="res-badge">T-5</span>
+                    <svg class="res-icon" style="fill:#DC3545" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                </div>
+                <div class="res-title">CUT-OFF TASSATIVO</div>
+                <span class="res-date text-red" id="dCutoff">--</span>
+                <div class="res-desc">Termine ultimo upload relazione PA/PD. <span class="text-red">Oltre questa data lo studio slitta.</span></div>
+            </div>
+        </div>
+
+        <div class="info-row">
             
-            <div class="info-panel">
-                <h2>⏱️ Il Tuo Calendario (Regola 15-5-10)</h2>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <span class="timeline-date">T-15: Assegnazione</span>
-                        Ricevi notifica mail. Il workflow si attiva.
-                    </div>
-                    <div class="timeline-item">
-                        <span class="timeline-date">Giorni 1-5: Fase Queries</span>
-                        Finestra unica per chiedere integrazioni al Promotore.
-                        <div style="font-size:0.85em; color:#64748b; margin-top:4px;">Dopo il 5° giorno non sono ammesse richieste.</div>
-                    </div>
-                    <div class="timeline-item">
-                        <span class="timeline-date">T-8: Convocazione</span>
-                        Ricevi OdG provvisorio. Discussione subordinata alla consegna.
-                    </div>
-                    <div class="timeline-item urgent">
-                        <span class="timeline-date">T-5: CUT-OFF (Venerdì h 14:00)</span>
-                        Termine tassativo upload relazione.
-                        <div class="alert-box">
-                            Se manchi questa scadenza, lo studio slitta al mese successivo e l'inadempienza viene tracciata.
-                        </div>
-                    </div>
+            <div class="info-card">
+                <div class="card-title">
+                    <svg style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/></svg>
+                    1. IL TUO CALENDARIO (REGOLA '15-5-10')
                 </div>
+                <ul>
+                    <li><strong>T-15: Assegnazione:</strong> Ricevi la notifica mail automatica. Il workflow è attivo.</li>
+                    <li><strong>Giorni 1-5: Fase "Queries":</strong> Hai 5 giorni solari per chiedere integrazioni al Promotore.
+                        <span class="warning-text">⚠️ Alert: Deadline: Oltre il 5° giorno non è più possibile chiedere integrazioni pre-seduta.</span>
+                    </li>
+                    <li><strong>T-8: Convocazione:</strong> Ricevi l'OdG provvisorio. Il tuo studio è in elenco, ma verrà discusso solo se caricherai la relazione in tempo.</li>
+                    <li><strong>T-5: CUT-OFF (Venerdì ore 14:00):</strong> Termine tassativo per l'upload della relazione PA/PD.
+                        <span class="danger-text">🚨 Alert Rosso: Se manchi questa scadenza, lo studio slitta al mese successivo e l'inadempienza viene tracciata.</span>
+                    </li>
+                </ul>
             </div>
 
-            <div class="info-panel">
-                <h2>💻 Istruzioni Rapide</h2>
-                
-                <div class="instruction-item">
-                    <strong>🚫 Triangolazione Obbligatoria</strong>
-                    Vietato contattare il Promotore via mail. Usa sempre il gestionale.
+            <div class="info-card">
+                <div class="card-title">
+                    <svg style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    2. ISTRUZIONI OPERATIVE
                 </div>
-
-                <div class="instruction-item">
-                    <strong>📍 Dubbi & Domande</strong>
-                    Scrivi nel folder <em>"Annotazioni Componenti CET"</em>. La STS filtrerà la richiesta.
+                <div style="font-size:0.9rem; margin-bottom:15px; color:#495057;">
+                    <strong>Triangolazione:</strong> Vietato contattare il Promotore via mail. Usa sempre il gestionale.
                 </div>
-
-                <div class="instruction-item">
-                    <strong>📂 Upload Relazione</strong>
-                    Usa solo: <em>"Relazioni Componenti/Segreterie CET"</em>.
-                </div>
-
-                <div class="instruction-item">
-                    <strong>🏷️ Classificazione</strong>
-                    PA (Approvazione)<br>PD (Discussione)
-                </div>
+                <ul class="clean-list">
+                    <li>1. <strong>Dubbi?</strong> Scrivi in "Annotazioni Componenti CET".</li>
+                    <li>2. <strong>Upload?</strong> Folder "Relazioni Componenti/Segreterie CET".</li>
+                    <li>3. <strong>Classificazione:</strong> PA (Approvazione), PD (Discussione).</li>
+                </ul>
             </div>
-
         </div>
 
-        <div class="ctis-banner">
-            <div class="ctis-icon">⚠️</div>
+        <div class="footer-note">
+            <svg style="min-width:20px;width:20px;height:20px;fill:#6C757D" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>
             <div>
-                <strong>PRIORITÀ NORMATIVA (STUDI CTIS - EUROPA)</strong><br>
-                In presenza di scadenze europee (RFI AIFA) segnalate dalla Segreteria, le tempistiche di questo vademecum decadono. La priorità assoluta è rispondere entro la data indicata dalla STS.
+                <strong>Nota sull'Algoritmo Cut-off</strong><br>
+                Il sistema calcola automaticamente il Cut-off identificando il Venerdì immediatamente precedente la data della seduta. Tale termine scade alle ore 14:00.
+            </div>
+        </div>
+
+        <div class="ctis-note">
+            <div class="ctis-header">
+                <svg style="width:16px;height:16px;fill:#721C24" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                PRIORITÀ NORMATIVA (STUDI CTIS - EUROPA)
+            </div>
+            <div class="ctis-body">
+                Per studi UE 536/2014, le scadenze europee (RFI AIFA) hanno precedenza assoluta sulle tempistiche interne.
+                <br><strong>La priorità assoluta è rispondere entro la data indicata dalla STS.</strong>
             </div>
         </div>
 
     </div>
 
     <script>
-        function calcola() {
-            const input = document.getElementById('sedutaDate').value;
-            if (!input) return alert("Inserisci una data valida!");
+        const dateInput = document.getElementById('sedutaDate');
+        
+        dateInput.addEventListener('change', function() {
+            if(this.value) calculateDates(this.value);
+        });
 
-            const seduta = new Date(input);
-            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+        function calculateDates(val) {
+            const seduta = new Date(val);
+            // Options for display (Italian format: Day Number Month Year)
+            const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            const optionsShort = { day: 'numeric', month: 'long', year: 'numeric' };
 
-            // Calcoli
+            // 1. Start (-15)
             const start = new Date(seduta); start.setDate(seduta.getDate() - 15);
+            
+            // 2. Query (+5 from start)
             const query = new Date(start); query.setDate(start.getDate() + 5);
+            
+            // 3. Conv (-8)
             const conv = new Date(seduta); conv.setDate(seduta.getDate() - 8);
             
-            // Logica Venerdì
+            // 4. Cutoff (Friday before)
             const cutoff = new Date(seduta);
-            let d = cutoff.getDay();
+            let d = cutoff.getDay(); // 0Sun - 6Sat
             let back = 0;
-            if (d === 3) back = 5;      
-            else if (d === 4) back = 6; 
-            else if (d === 5) back = 7; 
-            else { while (cutoff.getDay() !== 5) { cutoff.setDate(cutoff.getDate() - 1); } back = 0; }
-            if (back > 0) cutoff.setDate(cutoff.getDate() - back);
-
-            // Render HTML
-            document.getElementById('dateStart').innerText = start.toLocaleDateString('it-IT', options);
-            document.getElementById('dateQuery').innerText = query.toLocaleDateString('it-IT', options);
-            document.getElementById('dateConv').innerText = conv.toLocaleDateString('it-IT', options);
-            document.getElementById('dateCutoff').innerText = cutoff.toLocaleDateString('it-IT', options);
+            // Target is Friday (5)
+            if (d === 3) back = 5; // Wed -> Fri (-5)
+            else if (d === 4) back = 6; // Thu
+            else if (d === 5) back = 7; // Fri -> Previous Fri
+            else if (d === 6) back = 1; // Sat -> Fri
+            else if (d === 0) back = 2; // Sun -> Fri
+            else if (d === 1) back = 3; // Mon -> Fri
+            else if (d === 2) back = 4; // Tue -> Fri
             
-            document.getElementById('targetDate').innerText = seduta.toLocaleDateString('it-IT', options);
+            cutoff.setDate(cutoff.getDate() - back);
 
-            // Mostra Risultati
+            // Capitalize helper
+            const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+            
+            const fmt = (d) => {
+                let s = d.toLocaleDateString('it-IT', options);
+                return capitalize(s);
+            };
+
+            // Specific format for Cutoff to include "ore 14:00" in red
+            const fmtCutoff = (d) => {
+                let s = d.toLocaleDateString('it-IT', optionsShort);
+                return `Venerdì ${s} <span style="color:#DC3545; display:inline;">ore 14:00</span>`;
+            };
+
+            // DOM Update
+            document.getElementById('dStart').innerHTML = fmt(start);
+            document.getElementById('dQuery').innerHTML = fmt(query);
+            document.getElementById('dConv').innerHTML = fmt(conv);
+            document.getElementById('dCutoff').innerHTML = fmtCutoff(cutoff);
+            
+            document.getElementById('printDate').innerText = seduta.toLocaleDateString('it-IT');
+
+            // Show Results
             document.getElementById('results').style.display = 'grid';
-            document.getElementById('printHeader').style.display = 'block';
         }
     </script>
 </body>
